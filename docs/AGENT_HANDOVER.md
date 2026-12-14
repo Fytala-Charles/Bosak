@@ -1,3 +1,9 @@
+## Schema restart checkpoint - 14 December 2026
+
+Core baseline [6a44484f](https://github.com/Fytala-Charles/Bosak/commit/6a44484fca7c04e5835dcb6bb30a3abd691fc587) retains the published 1.86.0 packages. Resume Schema work in `.worktrees/Schema.InlineLaxSuffix` on `feature/inline-lax-suffix` at [1ce448f2](https://github.com/Fytala-Charles/Bosak.Schema/commit/1ce448f2b1cee9f87d4a376d944edef2f665bb55). The [Schema handover](https://github.com/Fytala-Charles/Bosak.Schema/blob/1ce448f2b1cee9f87d4a376d944edef2f665bb55/docs/AGENT_HANDOVER.md) supersedes the November work plans below.
+
+Both native compilation routes handle empty type and facet availability lists. The [qualification record](https://github.com/Fytala-Charles/Bosak.Schema/blob/1ce448f2b1cee9f87d4a376d944edef2f665bb55/docs/schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md) records 33,534 passing source tests and 31,118 overlapping consumer tests for unpublished Schema 0.56.0-beta.11.43. Both original `vc008` instances still return Unsupported when compiling `@x > 300`. The next proposed check covers the required untyped attribute, the boundary at 300 and an unconvertible value. Core dependencies and public API acceptance remain unchanged.
+
 ## Core 1.86.0 published - 25 November 2026
 
 All ten packages are now published and verified from the approved preparation artifacts without rebuilding. Repository signatures and exact payloads pass, as do fresh NuGet.org-only consumers: 53 smoke checks, 73 guarded calendar checks and two packaged examples. See the [publication record](release-1.86.0-publication/README.md). This supersedes earlier unpublished calendar candidate notices. Native Schema admission/pin migration and C45 acceptance remain separate; the extension still bundles 1.81.17. Historical qualification packets remain unchanged.
