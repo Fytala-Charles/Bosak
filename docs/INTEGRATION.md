@@ -4,6 +4,16 @@
   <p>Supported consumer flows and lifetime boundaries</p>
 </div>
 
+## Original-node delivery during advisor withdrawal
+
+For assessor-bound `data($node)` and `fn:data($node)`, each evaluation requires current typed container
+membership, even on a cache hit inside the same `Run`. If only that membership changes after the last
+required positive answer, the in-progress call may refuse or deliver the complete validated result.
+A later evaluation must refuse while membership remains withdrawn. A returned sequence preserves order,
+types and duplicates. Reading a materialized value grants no authority to reuse it in another evaluation.
+
+See the [delivery contract and regression cases](ADVISOR-WITHDRAWAL-REVIEW.md).
+
 ## Core 1.86.0 published - 25 November 2026
 
 All ten packages are now published and verified from the approved preparation artifacts without rebuilding. Repository signatures and exact payloads pass, as do fresh NuGet.org-only consumers: 53 smoke checks, 73 guarded calendar checks and two packaged examples. See the [publication record](release-1.86.0-publication/README.md). This supersedes earlier unpublished calendar candidate notices. Native Schema admission/pin migration and C45 acceptance remain separate; the extension still bundles 1.81.17. Historical qualification packets remain unchanged.

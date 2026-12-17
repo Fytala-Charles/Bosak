@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 03-11-2026     | Creation; bounded public ordinary-source facade (1.45.0).                               |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.2  | 17-12-2026     | Clarify advisor issuance and withdrawal.                                                |
 // ===========================================================================================================================================================
 using System;
 using System.Collections.Immutable;
@@ -371,6 +372,12 @@ public interface ISchemaAssessmentAdvisor
     /// <param name="input">Exact admitted source/snapshot, not a matching label.</param>
     /// <param name="originalAssessment">Original assessment when present.</param>
     /// <returns>True only for a container issued by this advisor.</returns>
+    /// <remarks>
+    /// Report current membership for this exact container, input and original assessment, when present.
+    /// Container membership may be withdrawn independently of assessment membership. Withdrawal must
+    /// leave the issued contents unchanged. While membership remains withdrawn, subsequent ownership
+    /// queries for that binding must return false. A positive answer grants no authority for a later evaluation.
+    /// </remarks>
     bool OwnsTypedValue(ISchemaTypedValue value, ISchemaAssessmentInput input, ISchemaAssessmentOrigin? originalAssessment);
 
     /// <summary>Checks live borrowed advisor resources before an operation.</summary>

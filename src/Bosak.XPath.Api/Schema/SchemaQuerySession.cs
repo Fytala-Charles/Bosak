@@ -57,6 +57,7 @@
 //                      | Charles Korthout | 0.24 | 06-11-2026     | Document wider complete-container transport without execution expansion (1.81.0). |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.25 | 25-11-2026     | Add bounded guarded calendar comparison profile (1.86.0).                               |
+//                      | Charles Korthout | 0.26 | 17-12-2026     | Clarify original-node delivery during withdrawal.                                       |
 // ===========================================================================================================================================================
 using System;
 using System.Text.Json;
@@ -643,6 +644,15 @@ public sealed class SchemaQueryOperation
     /// <exception cref="ArgumentException">Inputs do not have exactly one admitted owner or contain invalid typed scalar evidence.</exception>
     /// <exception cref="ObjectDisposedException">The operation or a required admission is revoked.</exception>
     /// <exception cref="OperationCanceledException">Raw work was canceled.</exception>
+    /// <remarks>
+    /// Original-node atomization checks typed container membership on each evaluation, including cache hits
+    /// within the same operation. A negative ownership answer rejects invalid evidence with
+    /// <see cref="ArgumentException"/> and publishes no value or sequence prefix.
+    /// If only container membership is withdrawn after the final required positive answer for this delivery,
+    /// the evaluation may refuse or return the complete validated result. Remaining validation, cancellation
+    /// and lifetime checks still apply. Withdrawal does not recall a previously returned value or authorize
+    /// its later operational use.
+    /// </remarks>
     public XdmValue Evaluate(EvaluationContext context)
     {
         _runtime.Check(); ArgumentNullException.ThrowIfNull(context);
