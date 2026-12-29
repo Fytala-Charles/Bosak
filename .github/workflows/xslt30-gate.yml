@@ -29,10 +29,14 @@ jobs:
         shell: pwsh
         run: |
           $policy = Get-Content docs/xslt30-gate/BASELINE.json -Raw | ConvertFrom-Json
+          $revision = (Get-Content docs/xslt30-date-018/FIXTURE.json -Raw | ConvertFrom-Json).corpusCommit
           $fixture = Join-Path $env:RUNNER_TEMP 'xslt30-pinned-input'
           git -c core.autocrlf=false clone --no-checkout $policy.corpusUrl $fixture
           if ($LASTEXITCODE -ne 0) { throw 'Corpus clone failed' }
-          git -C $fixture -c core.autocrlf=false checkout --detach $policy.corpusCommit
+          # The reviewed commit may be reachable only through the upstream pull request.
+          git -C $fixture fetch --no-tags origin $revision
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned corpus fetch failed' }
+          git -C $fixture -c core.autocrlf=false checkout --detach $revision
           if ($LASTEXITCODE -ne 0) { throw 'Pinned corpus checkout failed' }
       - name: Build conformance runner
         run: dotnet build tests/Bosak.Xslt.Conformance -c Release
