@@ -234,6 +234,10 @@ Separate from this targeted audit, [automatic main run43300842122](https://githu
 
 ---
 
+# XSLT fixture correction — 29 December 2026
+
+The [date-018 fixture correction](xslt30-date-018/README.md) pins W3C PR #92 for gate and telemetry runs. Local full qualification reproduced 10,221 passes and 4,380 exclusions with no failures or changes to the engine or acceptance criteria.
+
 # Adopted standalone gate — 12 November 2026
 
 The [standalone XSLT gate is adopted](xslt30-gate-adoption/README.md): [PR #477](https://github.com/Fytala-Charles/Bosak/pull/477) merged at `b3e2839cfeb1c6e6e9add98b13d84ea7c0827b0c` after all six hosted checks passed. Independent replay of the hosted artifact confirms **10,221 passed / 0 failed / 4,380 excluded**, all 14,601 cases accounted for in 1,095.141 seconds, with unchanged fixture/runtime bytes and exclusion identities/reasons. The active main ruleset now requires `Standalone XSLT 3.0 (pinned basic profile)` from GitHub Actions. Existing pull-request/deletion rules, branch scope and bypass actors are preserved. The retained Legacy/Xslt30 basic/non-schema-aware profile, immutable corpus, 1,200-second/8 GiB bounds and frozen QT3/qt4 policies are unchanged. This is operational adoption; no engine/API/package change, publication, new exclusion or complete-conformance claim.
