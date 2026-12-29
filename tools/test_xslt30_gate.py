@@ -91,7 +91,12 @@ class GateTests(unittest.TestCase):
         old_policy, old_plan, old_inputs, old_skips = gate.baseline()
         policy, plan, inputs, skips = gate.active_baseline()
         self.assertEqual(policy['corpusCommit'], 'de5a32df90c7c3773eed7c62d833794ae59ca66c')
+        for item in old_plan['sets']:
+            if item['name'] == 'date':
+                item['sha256'] = inputs[item['file']]['sha256']
         self.assertEqual(plan, {**old_plan, 'corpusCommit': policy['corpusCommit']})
+        for item in plan['sets']:
+            self.assertEqual(item['sha256'], inputs[item['file']]['sha256'])
         self.assertEqual(policy['counts'], old_policy['counts'])
         self.assertEqual(skips, old_skips)
         self.assertEqual(inputs.keys(), old_inputs.keys())

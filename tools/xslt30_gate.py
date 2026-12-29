@@ -56,6 +56,9 @@ def active_baseline():
                   adoptionScope='W3C date-018 fixture correction only. Original cases and exclusions.')
     plan['corpusCommit'] = policy['corpusCommit']
     inputs.update(fixture['files'])
+    for item in plan['sets']:
+        if item['file'] in reviewed:
+            item['sha256'] = inputs[item['file']]['sha256']
     return policy, plan, inputs, skips
 
 
