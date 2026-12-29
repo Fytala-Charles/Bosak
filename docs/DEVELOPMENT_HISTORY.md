@@ -1,3 +1,7 @@
+## Visual architecture guide — 29 December 2026
+
+REQ-143 separates the [current design](ARCHITECTURE.md) from delivery history. The [complete previous architecture document](ARCHITECTURE_HISTORY.md) preserves the original headings, implementation notes, qualification records and links from `2d0fae83352a1d065ec01a63b2fac89df76d37f7`. Use it for historical context only. Future activity belongs here.
+
 ## Core 1.86.0 published - 25 November 2026
 
 All ten packages are now published and verified from the approved preparation artifacts without rebuilding. Repository signatures and exact payloads pass, as do fresh NuGet.org-only consumers: 53 smoke checks, 73 guarded calendar checks and two packaged examples. See the [publication record](release-1.86.0-publication/README.md). This supersedes earlier unpublished calendar candidate notices. Native Schema admission/pin migration and C45 acceptance remain separate; the extension still bundles 1.81.17. Historical qualification packets remain unchanged.
