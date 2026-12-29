@@ -243,3 +243,15 @@ See docs/guarded-calendar-query. CompileCalendarComparison is a closed assessor-
 ## Release candidate package guidance (25 November 2026)
 
 Keep docs/NUGET_README.md aligned with the source Core version; it is packed as README.md. The release verifier checks exact bytes, installation version and nuspec metadata. Preserve immutable source/preparation/manifest identity; preparation does not authorize publication or tags. Current coverage audit lives in docs/specification-coverage-current; original matrix remains historical.
+
+## Fytala architecture guidance
+
+Follow the [shared visual architecture guide](docs/DOCUMENTATION_STYLE_GUIDE.md#visual-architecture-across-fytala-projects). Show the implemented boundaries and trace a real operation through success and failure. Keep dated activity in `docs/DEVELOPMENT_HISTORY.md`. Update shared files through the kit manifest and keep project conventions separate.
+
+### README content policy
+
+Keep the README as the product entry point: value, practical uses, a verified quick start, ecosystem availability and links to deeper guidance. The required FYTALA statement may sit in a collapsible block immediately after the banner so it remains intact without crowding the introduction.
+
+Put chronological implementation checkpoints, run/commit receipts and approval history in operation-specific documents, release records, DEVELOPMENT_HISTORY.md or AGENT_HANDOVER.md. Update the README when user-facing capabilities, setup or product availability change; link to evidence rather than appending session logs. Historical snapshots must identify their base revision/date and retain functional relative links. Distinguish implemented profiles from planned builder features, and link public readers to accessible product information rather than private repositories.
+
+[Earlier renderer checks](https://github.com/Fytala-Charles/Bosak/blob/2d0fae83352a1d065ec01a63b2fac89df76d37f7/docs/DOCUMENTATION_RENDERER_TEST.md) and [prior project guidance](https://github.com/Fytala-Charles/Bosak/blob/2d0fae83352a1d065ec01a63b2fac89df76d37f7/docs/DOCUMENTATION_STYLE_GUIDE.md).
