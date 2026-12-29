@@ -87,6 +87,28 @@ class GateTests(unittest.TestCase):
                 gate.prepare(packet,packet,packet/'unused.dll')
             self.assertEqual((packet/'RUN.json').read_text(),'original')
 
+    def test_date_018_changes_only_two_fixtures(self):
+        old_policy, old_plan, old_inputs, old_skips = gate.baseline()
+        policy, plan, inputs, skips = gate.active_baseline()
+        self.assertEqual(policy['corpusCommit'], 'de5a32df90c7c3773eed7c62d833794ae59ca66c')
+        self.assertEqual(plan, {**old_plan, 'corpusCommit': policy['corpusCommit']})
+        self.assertEqual(policy['counts'], old_policy['counts'])
+        self.assertEqual(skips, old_skips)
+        self.assertEqual(inputs.keys(), old_inputs.keys())
+        self.assertEqual({k for k in inputs if inputs[k] != old_inputs[k]},
+                         {'tests/type/date/date-018.xsl', 'tests/type/date/_date-test-set.xml'})
+
+    def test_unreviewed_fixture_changes_are_refused(self):
+        for change in ({'baseCommit': 'wrong'}, {'files': {'other': {}}}):
+            with self.subTest(change=change):
+                fixture = gate.active_baseline()[0]['fixtureCorrection']
+                fixture.update(change)
+                original = Path.read_text
+                def read(path, **kwargs):
+                    return json.dumps(fixture) if path.name == 'FIXTURE.json' else original(path, **kwargs)
+                with patch.object(Path, 'read_text', read), self.assertRaisesRegex(ValueError, 'date-018'):
+                    gate.active_baseline()
+
     def test_qualified_full_transcript_replays(self):
         policy,plan,inputs,skips=gate.baseline()
         with zipfile.ZipFile(gate.ROOT/policy['evidence']) as archive:

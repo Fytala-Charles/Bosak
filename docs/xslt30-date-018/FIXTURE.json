@@ -1,0 +1,15 @@
+{
+  "baseCommit": "fddf1cf920087e791f13315d68dfbe874d97dc56",
+  "corpusCommit": "de5a32df90c7c3773eed7c62d833794ae59ca66c",
+  "upstream": "https://github.com/w3c/xslt30-test/pull/92",
+  "files": {
+    "tests/type/date/_date-test-set.xml": {
+      "bytes": 78157,
+      "sha256": "f50355baf4762e4743386a07ff83e3004aac5825c3e6ace0d5e13d3010f5a0ea"
+    },
+    "tests/type/date/date-018.xsl": {
+      "bytes": 759,
+      "sha256": "245373ca87dc607a46612211bbe6408a6b166b500f948ccf33f464fab90e33e0"
+    }
+  }
+}

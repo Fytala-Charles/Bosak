@@ -45,6 +45,20 @@ def baseline():
     return policy, plan, inputs, skips
 
 
+def active_baseline():
+    # Keep baseline() available for replay of the November receipts.
+    policy, plan, inputs, skips = baseline()
+    fixture = json.loads((ROOT / 'docs/xslt30-date-018/FIXTURE.json').read_text(encoding='utf-8'))
+    reviewed = {'tests/type/date/_date-test-set.xml', 'tests/type/date/date-018.xsl'}
+    if fixture['baseCommit'] != policy['corpusCommit'] or set(fixture['files']) != reviewed:
+        raise ValueError('Unexpected date-018 fixture base or file set')
+    policy.update(corpusCommit=fixture['corpusCommit'], fixtureCorrection=fixture,
+                  adoptionScope='W3C date-018 fixture correction only. Original cases and exclusions.')
+    plan['corpusCommit'] = policy['corpusCommit']
+    inputs.update(fixture['files'])
+    return policy, plan, inputs, skips
+
+
 def inventory(directory):
     # Include ignored/untracked generated files as well; .git alone is metadata.
     result = {}
@@ -89,7 +103,7 @@ def reconcile(plan, run, text, skips, policy):
 
 
 def prepare(packet, corpus, assembly):
-    policy, plan, inputs, skips = baseline()
+    policy, plan, inputs, skips = active_baseline()
     if packet.exists():
         raise ValueError('Existing packet: use a fresh path, never overwrite receipts')
     if packet.is_relative_to(corpus) or packet.is_relative_to(assembly.parent):
