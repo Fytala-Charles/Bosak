@@ -1,3 +1,24 @@
+"assets/css/fytala-brand.css" -text
+"assets/css/fytala-markdown.css" -text
+"assets/css/mermaid-theme-config.js" -text
+"assets/logos/fytala-logo-color-dark.svg" -text
+"assets/logos/fytala-logo-color-light.svg" -text
+"assets/images/brand-swatches/dark-olive-green.svg" -text
+"assets/images/brand-swatches/dark-slate-gray.svg" -text
+"assets/images/brand-swatches/honeydew.svg" -text
+"assets/images/brand-swatches/light-cream.svg" -text
+"assets/images/brand-swatches/light-green.svg" -text
+"assets/images/brand-swatches/mint-cream.svg" -text
+"assets/images/brand-swatches/steel-blue.svg" -text
+"assets/images/brand-swatches/teal.svg" -text
+".crossnote/config.js" -text
+".crossnote/head.html" -text
+".crossnote/parser.js" -text
+".crossnote/style.less" -text
+"docs/DOCUMENTATION_STYLE_GUIDE.md" -text
+"docs/DOCUMENTATION_RENDERER_TEST.md" -text
+"docs-kit/manifest.json" -text
+
 # Preserve imported consumer evidence byte-for-byte, including original line endings.
 # Preserve exact Core 1.86.0 publication receipts and manifest hashes.
 /docs/release-1.86.0-publication/** -text whitespace=cr-at-eol
