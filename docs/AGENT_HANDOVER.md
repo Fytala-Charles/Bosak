@@ -1,3 +1,7 @@
+## Local validation pilot - 30 December 2026
+
+The [validator](../tools/validate-local.ps1) and [guide](LOCAL_VALIDATION.md) target main `728624d8`. The current [conformance summary](CONFORMANCE.md), generator, receipts and inventories remain intact. Publication and hosted checks require separate authorization.
+
 ## Architecture documentation handover
 
 Last updated: 2026-12-29. Source baseline `2d0fae83352a1d065ec01a63b2fac89df76d37f7`. REQ-143 covers XPath execution, language hosts and provider lifetime. The overview links three subsystem guides. Record activity in `docs/DEVELOPMENT_HISTORY.md`. The [overview](../docs/ARCHITECTURE.md) links the intact historical file. No product behavior changed.

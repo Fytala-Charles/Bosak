@@ -169,6 +169,8 @@ dotnet build Bosak.sln
 dotnet test Bosak.sln
 ```
 
+Run `pwsh ./tools/validate-local.ps1` for focused checks. See [local validation](docs/LOCAL_VALIDATION.md) for Full and Release checks.
+
 Allocation regression tests build and launch a bounded .NET worker automatically.
 
 See [AGENTS.md](AGENTS.md) for conformance runners and the documented Windows XSLT test workaround. Standalone XSLT summaries report selected-case results, executed counts and exclusions rather than a conformance percentage. See the [pinned standalone CI gate](docs/xslt30-gate-adoption/README.md) for its exact profile and local command.

@@ -255,3 +255,7 @@ Keep the README as the product entry point: value, practical uses, a verified qu
 Put chronological implementation checkpoints, run/commit receipts and approval history in operation-specific documents, release records, DEVELOPMENT_HISTORY.md or AGENT_HANDOVER.md. Update the README when user-facing capabilities, setup or product availability change; link to evidence rather than appending session logs. Historical snapshots must identify their base revision/date and retain functional relative links. Distinguish implemented profiles from planned builder features, and link public readers to accessible product information rather than private repositories.
 
 [Earlier renderer checks](https://github.com/Fytala-Charles/Bosak/blob/2d0fae83352a1d065ec01a63b2fac89df76d37f7/docs/DOCUMENTATION_RENDERER_TEST.md) and [prior project guidance](https://github.com/Fytala-Charles/Bosak/blob/2d0fae83352a1d065ec01a63b2fac89df76d37f7/docs/DOCUMENTATION_STYLE_GUIDE.md).
+
+## Local testing and CI costs
+
+Follow the [Fytala CI cost guide](docs/CI_COST_GUIDE.md). Run focused tests while editing. At a review milestone, inspect the combined diff and run the applicable suite. Group related changes in one authorized push where practical. A checkpoint or elapsed time does not authorize publication. For local-only work, do not push, dispatch workflows or retry hosted jobs. Inspect failed jobs before retrying and preserve required checks, release controls and evidence. Record any validation that could not run.

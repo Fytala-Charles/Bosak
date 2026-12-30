@@ -1,3 +1,7 @@
+## Local validation pilot - 30 December 2026
+
+The [PowerShell validator](LOCAL_VALIDATION.md) combines focused tests, solution checks, language server tests and conformance gates. Release mode adds local packaging. Engine behavior and acceptance baselines are unchanged.
+
 ## Visual architecture guide — 29 December 2026
 
 REQ-143 separates the [current design](ARCHITECTURE.md) from delivery history. The [complete previous architecture document](ARCHITECTURE_HISTORY.md) preserves the original headings, implementation notes, qualification records and links from `2d0fae83352a1d065ec01a63b2fac89df76d37f7`. Use it for historical context only. Future activity belongs here.
